@@ -6,6 +6,7 @@ import random
 from numpy import genfromtxt
 import numpy as np
 import pandas as pd
+import re
 from sklearn.ensemble import RandomForestClassifier
 
 # === Seed Initialization for Reproducibility ===
@@ -28,12 +29,27 @@ def load_data(dataset_path):
   return data, gene_ids
 
 
-# === Load Labels Function ===
-def load_labels():
-  # Balanced cohort: 20 High (1) and 20 Low (0) Cortisol samples
-  labels = [1] * 20 + [0] * 20
-  print(f"Target labels loaded. Total sample count: {len(labels)}")
-  return np.array(labels)
+# === Load Labels Function (matched to sample IDs from the Excel) ===
+EXCEL_PATH = r"C:\Users\User\Desktop\Soultana\Msc Bioinformatics\Διπλωματική-Msc\07_Miscellaneous\Sfikakis_Yavropoulou\RNA-seq\files\Low_High_Cortizol_6_4_2026.xlsx"
+
+
+def load_labels(dataset_path, excel_path=EXCEL_PATH):
+  # 1 = High Cortisol (first 20 Excel rows), 0 = Low Cortisol
+  meta = pd.read_excel(excel_path)
+  meta = meta[meta.iloc[:, 0].notna() & ~meta.iloc[:, 0].isin(["AVG", "TTEST"])]
+  group = {sid: (1 if i < 20 else 0) for i, sid in enumerate(meta.iloc[:, 0])}
+
+  # Read only the header of the matrix and extract the sample code (25Kxxx)
+  cols = pd.read_csv(dataset_path, sep="\t", index_col=0, nrows=0).columns
+  codes = [re.sub(r".*(25K[0-9]{3}).*", r"\1", c) for c in cols]
+  missing = [c for c in codes if c not in group]
+  if missing:
+    raise ValueError(f"Samples not found in Excel: {missing}")
+
+  labels = np.array([group[c] for c in codes])
+  print(f"Labels loaded from Excel: {labels.sum()} High / {(labels == 0).sum()} Low")
+  print("First 5 samples:", list(zip(codes[:5], labels[:5])))
+  return labels
 
 
 # === Feature Importance Extraction Function ===
@@ -56,7 +72,12 @@ def extract_feature_importance(
   # Create DataFrame and sort in descending order of importance
   importance_df = pd.DataFrame(
       {"Ensembl_ID": gene_ids, "Importance_Score": importances}
-  ).sort_values(by="Importance_Score", ascending=False)
+  ).sort_values(by="Importance_Score", ascending=False, kind="mergesort")
+
+  # Summary of genes with positive importance (used in sections 4.7 and 4.8)
+  n_pos = (importance_df["Importance_Score"] > 0).sum()
+  print(f"Genes with Importance > 0: {n_pos} / {len(importance_df)}")
+  print(importance_df.head(10).to_string(index=False))
 
   # 1. Export the full table with ALL genes (78,724)
   importance_df.to_csv(output_all_path, sep="\t", index=False)
@@ -76,7 +97,7 @@ def main():
 
   # Load data and labels (single pass read)
   data, gene_ids = load_data(ranked_matrix_path)
-  labels = load_labels()
+  labels = load_labels(ranked_matrix_path)
 
   # Train on 100% of data (N=40) and extract importance rankings
   extract_feature_importance(

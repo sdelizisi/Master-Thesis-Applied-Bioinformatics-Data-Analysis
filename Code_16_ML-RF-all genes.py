@@ -7,6 +7,7 @@
 import random
 from numpy import genfromtxt
 import pandas as pd
+import re
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, roc_curve, auc
@@ -30,12 +31,26 @@ def load_all_data(dataset_path):
     print(f"--> Transposed Matrix Shape for ML (Samples, ALL Genes): {data.shape}")
     return data
 
-# === Load Labels Function ===
-def load_labels():
-    # Adjusted strictly for n=40 samples to match the DESeq2 metadata design
-    labels = [1] * 20 + [0] * 20
-    print(f"Labels loaded. Total samples: {len(labels)}")
-    return np.array(labels)
+# === Load Labels Function (matched to sample IDs from the Excel) ===
+EXCEL_PATH = r"C:\Users\User\Desktop\Soultana\Msc Bioinformatics\Διπλωματική-Msc\07_Miscellaneous\Sfikakis_Yavropoulou\RNA-seq\files\Low_High_Cortizol_6_4_2026.xlsx"
+
+def load_labels(dataset_path, excel_path=EXCEL_PATH):
+    # 1 = High Cortisol (first 20 Excel rows), 0 = Low Cortisol
+    meta = pd.read_excel(excel_path)
+    meta = meta[meta.iloc[:, 0].notna() & ~meta.iloc[:, 0].isin(["AVG", "TTEST"])]
+    group = {sid: (1 if i < 20 else 0) for i, sid in enumerate(meta.iloc[:, 0])}
+
+    # Read only the header of the matrix and extract the sample code (25Kxxx)
+    cols = pd.read_csv(dataset_path, sep="\t", index_col=0, nrows=0).columns
+    codes = [re.sub(r".*(25K[0-9]{3}).*", r"\1", c) for c in cols]
+    missing = [c for c in codes if c not in group]
+    if missing:
+        raise ValueError(f"Samples not found in Excel: {missing}")
+
+    labels = np.array([group[c] for c in codes])
+    print(f"Labels loaded from Excel: {labels.sum()} High / {(labels == 0).sum()} Low")
+    print("First 5 samples:", list(zip(codes[:5], labels[:5])))
+    return labels
 
 # === Train Classifier Function ===
 def train_classifier(X_train, y_train):
@@ -78,6 +93,7 @@ def evaluate_model(classifier, X_train, y_train):
     
     # Confusion Matrix Parsing
     cm = confusion_matrix(y_train, mylist)
+    print(f"Confusion Matrix [[TN, FP], [FN, TP]]:\n{cm}")
     if cm.size == 4:
         tn, fp, fn, tp = cm.ravel()
         specificity = tn / (tn + fp) if (tn + fp) > 0 else 0
@@ -114,7 +130,7 @@ def main():
     
     # 1. Load full expression matrix (All genes)
     data = load_all_data(ranked_matrix_path)
-    labels = load_labels()
+    labels = load_labels(ranked_matrix_path)
     
     # 2. Full training strategy (100% training, 0% test split / Resubstitution)
     X_train = data
