@@ -1,17 +1,14 @@
-# === Code_09b: DESeq2 summary counts for the thesis text (items 3a, 2c, 2l, 2m, 1c) ===
+# === Code_09b: DESeq2 summary counts ===
 # Project: Cortisol-induced Stress Response Transcriptomic Analysis
-# Description: Re-runs the DESeq2 model of Code_09 exactly as it is (same input,
-#              same groups, design ~ condition) and PRINTS every number that the
+# Description: Re-runs the DESeq2 model of Code_09 exactly as it is and PRINTS every number that the
 #              text reports, so that each number now comes from code:
-#   A. genes in the count matrix, after Gene Symbol mapping (38,348?)
+#   A. genes in the count matrix, after Gene Symbol mapping 
 #   B. all-zero genes, low-count genes removed by independent filtering,
-#      genes with a valid padj (14,453 / 12 / 23,883?)
-#   C. Cook's distance: how many counts DESeq2 flagged and replaced (item 2m)
-#   D. p <= 0.05, |log2FC| >= 1, both (749 / 1,544 / 185 = 104 up + 81 down?),
-#      padj < 0.05 (MT1E only?) and writes the 185 DEGs to a file (item 2l)
-#   E. which Gene Symbols differ between DESeq2 (38,348) and the ranked matrix (38,336) (item 2c)
-#   F. sensitivity check: same model + library type (5 MERGED_LIB vs 35 single-lane) (item 1c)
-# Code_09 itself is NOT changed: its outputs stay as they are.
+#      genes with a valid padj 
+#   C. Cook's distance: how many counts DESeq2 flagged and replaced 
+#   D. p <= 0.05, |log2FC| >= 1
+#   E. which Gene Symbols differ between DESeq2 (38,348) and the ranked matrix (38,336) 
+#   F. sensitivity check: same model + library type (5 MERGED_LIB vs 35 single-lane)
 
 suppressPackageStartupMessages({
   library(readxl)
