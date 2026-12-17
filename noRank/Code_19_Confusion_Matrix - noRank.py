@@ -3,8 +3,7 @@
 # Left : Random Forest trained and evaluated on all 40 samples (78,724 Ensembl IDs).
 # Right: sum of the 100 test sets of Code_17, read from RF_100_Runs_Summary.txt,
 #        so the confusion matrix and the AUC come from exactly the same 100 runs.
-# Labels: 1 = High Cortisol, 0 = Low Cortisol, read from the Excel by sample code
-#         (same coding as all other scripts).
+# Labels: 1 = High Cortisol, 0 = Low Cortisol, read from the Excel by sample code.
 
 import os
 import re
