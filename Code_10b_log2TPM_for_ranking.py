@@ -2,11 +2,7 @@
 
 # === Length-normalized expression matrix used as input for gene ranking (Code_11) ===
 # Output: GeTMM_normalized_counts.txt = log2(TPM + 1) per gene and sample.
-# The per-sample scaling factor computed in step 4 cancels out in step 5
-# (each sample is divided by its own total), so the values equal log2(TPM + 1).
-# Within each sample, TPM and GeTMM differ only by a constant factor, so the
-# within-sample gene ranks (Code_11) are the same as for GeTMM.
-# The GeTMM matrix used elsewhere in the thesis is produced by Code_10_GeTMM_edgeR.R.
+
 
 import pandas as pd
 import numpy as np
