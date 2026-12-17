@@ -8,7 +8,7 @@
 #   2. 100 x 90/10: AUC per run, same test samples in both (Code_17 summaries)
 #   3. 100 x 90/10: occurrences per gene out of 100 runs (Code_18 tables)
 #   4. Stable genes (>= 10 runs): overlap (Jaccard) of Ensembl IDs and Gene Symbols
-# Outputs: Code21_Ranked_vs_noRank_Summary.txt and Code21_Ranked_vs_noRank.png
+
 
 import os
 import numpy as np
