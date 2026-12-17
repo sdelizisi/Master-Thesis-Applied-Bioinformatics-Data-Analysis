@@ -10,7 +10,6 @@
 #               cortisol / ACTH variable; Benjamini-Hochberg FDR over all tests.
 #   Also lists each gene's RF results (100/0 importance and occurrences out of
 #   100 runs of 90/10, ranked and non-ranked).
-# Outputs: Code22_GC_Target_Genes_Results.txt and Code22_GC_Target_Genes.png
 
 import os
 import re
