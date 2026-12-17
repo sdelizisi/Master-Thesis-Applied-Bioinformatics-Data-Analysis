@@ -1,17 +1,13 @@
-# === GeTMM normalization with edgeR (Smid et al., 2018) ===
+# === GeTMM normalization with edgeR ===
 # Project: Cortisol-induced Stress Response Transcriptomic Analysis
 # Description:
 #   1. Reads the raw featureCounts matrix (78,724 genes x 40 samples) and the
 #      gene lengths from featureCounts_annotation.txt.
 #   2. Gene-length correction: RPK = counts / (gene length in kb).
 #   3. TMM normalization factors with edgeR::calcNormFactors on the RPK values.
-#   4. GeTMM = RPK / (library size x TMM factor) x 10^6  (edgeR::cpm).
+#   4. GeTMM = RPK / (library size x TMM factor) x 10^6.
 #   5. Exports log2(GeTMM + 1) for the non-ranked machine learning analysis.
-#   Prints the numbers used in the thesis text (zeros, range, mean, TMM factors).
-#
-# If edgeR is missing, run once in the Console:
-#   if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
-#   BiocManager::install("edgeR")
+
 
 library(edgeR)
 
