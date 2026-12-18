@@ -7,7 +7,7 @@
 #      genes with a valid padj 
 #   C. Cook's distance: how many counts DESeq2 flagged and replaced 
 #   D. p <= 0.05, |log2FC| >= 1
-#   E. which Gene Symbols differ between DESeq2 (38,348) and the ranked matrix (38,336) 
+#   E. compares the Gene Symbols of the DESeq2 results with those of the ranked matrix 
 #   F. sensitivity check: same model + library type (5 MERGED_LIB vs 35 single-lane)
 
 suppressPackageStartupMessages({
