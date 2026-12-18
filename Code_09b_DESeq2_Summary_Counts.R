@@ -1,7 +1,7 @@
 # === Code_09b: DESeq2 summary counts ===
 # Project: Cortisol-induced Stress Response Transcriptomic Analysis
-# Description: Re-runs the DESeq2 model of Code_09 exactly as it is and PRINTS every number that the
-#              text reports, so that each number now comes from code:
+# Description: Runs the same DESeq2 model as Code_09 and prints the summary numbers
+#              reported in the thesis:
 #   A. genes in the count matrix, after Gene Symbol mapping 
 #   B. all-zero genes, low-count genes removed by independent filtering,
 #      genes with a valid padj 

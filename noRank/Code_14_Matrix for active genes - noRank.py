@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
 # === MATRIX for the Active RF Genes (Importance > 0, mapped to Gene Symbols) (NON-RANKED: log2(GeTMM+1)) ===
 # Project: Cortisol-induced Stress Response Transcriptomic Analysis
-# Description: Filters the full ranked matrix (78,724 genes x 40 samples) to keep
+# Description: Filters the full log2(GeTMM+1) matrix (78,724 genes x 40 samples) to keep
 #              only the active genes listed in Final_Table_Active_Genes.txt
 #              (Gini Importance > 0, mapped and unique Gene Symbols).
-#              The output matrix is used by the PCA (Code_15).
 
 import pandas as pd
 
 # === Define Absolute File Paths ===
 files_dir = r"C:\Users\User\Desktop\Soultana\Msc Bioinformatics\Διπλωματική-Msc\07_Miscellaneous\Sfikakis_Yavropoulou\RNA-seq\files" + "\\"
 
-# 1. Input: the full ranked matrix with all 78,724 genes across the 40 samples
+# 1. Input: the full log2(GeTMM+1) matrix with all 78,724 genes across the 40 samples
 full_matrix_path = files_dir + "GeTMM_edgeR_log2.txt"
 
 # 2. Input: the table of active genes (Ensembl ID, Gene Symbol, Importance Score)
 active_genes_path = files_dir + "Final_Table_Active_Genes_noRank.txt"
 
-# 3. Output: the smaller ranked matrix with only the active genes
+# 3. Output: the smaller log2(GeTMM+1) matrix with only the active genes
 output_matrix_path = files_dir + "Filtered_Active_Matrix_noRank.txt"
 
-# === Load the full ranked matrix ===
+# === Load the full log2(GeTMM+1) matrix ===
 full_df = pd.read_csv(full_matrix_path, sep="\t")
 full_df.rename(columns={full_df.columns[0]: "Ensembl_ID"}, inplace=True)
 print(f"Full matrix: {full_df.shape[0]} genes x {full_df.shape[1] - 1} samples")

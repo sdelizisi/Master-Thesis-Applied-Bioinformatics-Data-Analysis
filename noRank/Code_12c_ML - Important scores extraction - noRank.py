@@ -74,7 +74,7 @@ def extract_feature_importance(
       {"Ensembl_ID": gene_ids, "Importance_Score": importances}
   ).sort_values(by="Importance_Score", ascending=False, kind="mergesort")
 
-  # Summary of genes with positive importance (used in sections 4.7 and 4.8)
+  # Summary of genes with positive importance
   n_pos = (importance_df["Importance_Score"] > 0).sum()
   print(f"Genes with Importance > 0: {n_pos} / {len(importance_df)}")
   print(importance_df.head(10).to_string(index=False))

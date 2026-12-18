@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # === Random Forest Robustness & AUC Evaluation (100 Iterations, 90/10) (NON-RANKED: log2(GeTMM+1)) ===
-# Runs Random Forest 100 times on the full ranked matrix (78,724 Ensembl IDs,
+# Runs Random Forest 100 times on the full log2(GeTMM+1) matrix (78,724 Ensembl IDs,
 # the same feature space as the nested CV and the 100/0 model). Each run uses
 # a different stratified 90/10 split (random_state = run number).
 # For every run it saves:
@@ -28,7 +28,7 @@ N_RUNS = 100
 
 # === Load Data Function ===
 def load_data(dataset_path):
-    print(f"Loading ranked expression matrix from: {dataset_path}")
+    print(f"Loading log2(GeTMM+1) expression matrix from: {dataset_path}")
     df = pd.read_csv(dataset_path, sep="\t", index_col=0)
     feature_names = df.index.astype(str).str.strip().tolist()
     data = df.values.T

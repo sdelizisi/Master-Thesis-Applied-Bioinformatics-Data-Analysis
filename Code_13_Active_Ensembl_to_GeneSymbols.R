@@ -43,7 +43,7 @@ final_dataframe <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# === Quality Control & Filtering (with counts for the thesis text) ===
+# === Quality Control & Filtering (prints the number of genes at each step) ===
 # 1. Remove rows where mapping failed (NAs) or returned empty strings
 n_before <- nrow(final_dataframe)
 final_dataframe <- final_dataframe[!is.na(final_dataframe$Gene_Symbol) &

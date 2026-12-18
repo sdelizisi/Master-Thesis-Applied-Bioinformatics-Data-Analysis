@@ -25,7 +25,7 @@ metadata <- metadata[!is.na(metadata[[1]]), ]
 metadata <- metadata[metadata[[1]] != "AVG" & metadata[[1]] != "TTEST", ]
 colnames(metadata)[1] <- "sample_id"
 
-# Fix duplicates
+# Remove duplicate sample entries
 metadata <- metadata[!duplicated(metadata$sample_id), ]
 
 metadata$condition <- NA
@@ -36,7 +36,7 @@ metadata$condition[21:nrow(metadata)] <- "low"
 # Load raw read counts generated from featureCounts
 counts <- read.table(counts_path, header = TRUE, sep = "\t", comment.char = "#", stringsAsFactors = FALSE)
 
-# Fix duplicates in IDs
+# Remove duplicate gene IDs
 counts <- counts[!duplicated(counts[,1]), ]
 
 # Set Ensembl IDs as row identifiers
@@ -176,7 +176,7 @@ geom_text_repel(data = subset(res_plot, diffexpressed != "Non-Significant"),
                  aes(label = rownames(subset(res_plot, diffexpressed != "Non-Significant"))),
                  size = 2.5, max.overlaps = 10, show.legend = FALSE) +
   
-# Add biological and statistical significance thresholds (Horizontal: p=0.05, Vertical: 2nd fold)
+# Add biological and statistical significance thresholds (horizontal: p = 0.05, vertical: |log2FC| = 1)
 geom_vline(xintercept = c(-1, 1), col = "black", linetype = "dashed") +
 geom_hline(yintercept = -log10(0.05), col = "black", linetype = "dashed") +
 theme_minimal() +

@@ -41,7 +41,7 @@ tpm_matrix = rpk_scaled.div(rpk_scaled.sum(axis=1), axis=0) * 1e6
 final_log2 = np.log2(tpm_matrix + 1)
 final_output = final_log2.transpose()
 
-# 6. Save Output (file name kept, as it is the input of Code_11)
+# 6. Save Output (input of Code_11)
 output_file = r"C:\Users\User\Desktop\Soultana\Msc Bioinformatics\Διπλωματική-Msc\07_Miscellaneous\Sfikakis_Yavropoulou\RNA-seq\files\GeTMM_normalized_counts.txt"
 final_output.to_csv(output_file, sep="\t")
 print("The file GeTMM_normalized_counts.txt (log2(TPM + 1)) was successfully created!")

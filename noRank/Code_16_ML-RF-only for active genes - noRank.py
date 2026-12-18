@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # === ML Predictions with Random Forest (Filtered Feature Importance > 0, 100/0 Strategy) (NON-RANKED) ===
-# This script filters the ranked dataset to keep only genes with an Importance Score > 0,
+# This script filters the log2(GeTMM+1) dataset to keep only genes with an Importance Score > 0,
 # trains a RandomForest classifier on 100% of the data, and evaluates resubstitution performance.
 
 # === Libraries ===
@@ -31,7 +31,7 @@ def get_active_genes(importance_file_path):
 
 # === Load and Filter Data Function ===
 def load_filtered_data(dataset_path, active_genes_list):
-    print(f"Loading ranked expression matrix from: {dataset_path}")
+    print(f"Loading log2(GeTMM+1) expression matrix from: {dataset_path}")
     df = pd.read_csv(dataset_path, sep='\t', index_col=0)
     
     df_filtered = df.loc[df.index.isin(active_genes_list)]

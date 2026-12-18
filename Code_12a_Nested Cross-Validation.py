@@ -108,7 +108,7 @@ def nested_cv(X, y, selected_classifiers):
 
 # === Main Function ===
 def main():
-    # Load the data and labels using your precise file path
+    # Load the data and labels
     ranked_matrix_path = r"C:\Users\User\Desktop\Soultana\Msc Bioinformatics\Διπλωματική-Msc\07_Miscellaneous\Sfikakis_Yavropoulou\RNA-seq\files\Counted_Batch1_2_RawRead_PC_ranked.txt"
     
     data = load_data(ranked_matrix_path)

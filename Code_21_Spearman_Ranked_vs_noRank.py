@@ -33,7 +33,7 @@ OUT_TXT = os.path.join(BASE_DIR, "Code21_Ranked_vs_noRank_Summary.txt")
 OUT_PNG = os.path.join(BASE_DIR, "Code21_Ranked_vs_noRank.png")
 STABLE_THRESHOLD = 10
 
-# Nested CV results (3x10) printed by Code_12a (Correct = ranked, noRank)
+# Nested CV results (3x10) printed by Code_12a (ranked) and noRank/Code_12a (non-ranked)
 NESTED_CV = pd.DataFrame({
     "Classifier": ["KNN", "SVM", "RF"],
     "Ranked_mean_%":  [67.77, 47.44, 52.75],

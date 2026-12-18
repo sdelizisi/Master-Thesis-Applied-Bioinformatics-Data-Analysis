@@ -81,7 +81,7 @@ def evaluate_model(classifier, X_train, y_train):
     )
     plt.title('ROC Curve (All Genes - Resubstitution)')
     
-    # Save 1st plot with new name and directory
+    # Save the ROC curve (sklearn display)
     output_path_1 = r"C:\Users\User\Desktop\Soultana\Msc Bioinformatics\Διπλωματική-Msc\07_Miscellaneous\Sfikakis_Yavropoulou\RNA-seq\files\AUC1_all_genes.png"
     plt.savefig(output_path_1)
     plt.close()
@@ -115,7 +115,7 @@ def evaluate_model(classifier, X_train, y_train):
     plt.ylabel('True Positive Rate (Sensitivity)')
     plt.xlabel('False Positive Rate (1 - Specificity)')
     
-    # Save 2nd plot with new name and directory
+    # Save the custom ROC curve
     output_path_2 = r"C:\Users\User\Desktop\Soultana\Msc Bioinformatics\Διπλωματική-Msc\07_Miscellaneous\Sfikakis_Yavropoulou\RNA-seq\files\AUC2_all_genes.png"
     plt.savefig(output_path_2)
     plt.close() 
